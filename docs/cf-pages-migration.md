@@ -125,7 +125,7 @@ server {
 ## 5. 切换执行清单（顺序）
 
 1. 存档：apex/www 现有 DNS 记录值（隧道 UUID）、隧道 ingress 配置、VPS 当前 release 名。
-2. 建 Pages 项目（§2），首次部署后在 `<project>.pages.dev` 冒烟：`/`、两个入口页、旧博客地址的 301 跳转、FLUED 五页、`/flued-demo-sample.json`、`curl -I` 核对 `_headers` 缓存头、`curl -I https://<project>.pages.dev/recruitment` 应 301。
+2. 建 Pages 项目（§2），首次部署后在 `<project>.pages.dev` 冒烟：`/`、两个入口页、FLUED 五页、`/flued-demo-sample.json`、`curl -I` 核对 `_headers` 缓存头、`curl -I https://<project>.pages.dev/recruitment` 应 301。
 3. 配 Functions 环境变量/secret（§2）。
 4. VPS 侧建 `cloud-standby.alethicinsight.com`（§4 片段），`curl -s https://cloud-standby.alethicinsight.com/api/health` 验证。
 5. 在 pages.dev 上验证代理主链：`curl -s https://<project>.pages.dev/recruitment/api/health`（应 200 且**无** `X-Alethic-Origin: cloud-standby`）；再用 POST 探针验证写路径不被热备误接（热备对 POST 应 503——主链正常时该探针直接打 lab）。
