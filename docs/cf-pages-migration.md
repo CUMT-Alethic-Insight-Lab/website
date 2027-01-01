@@ -20,7 +20,7 @@
 - Pages 兼容性检查：
   - **无服务端依赖**：纯静态，无 API 调用（flued-demo 的推理调用仅在本机 hostname 下指向 `127.0.0.1:8722`，公网自动回落静态样例 JSON）。
   - **路径引用全部根绝对**（`/assets/...`、`/flued.html`、`/mark.svg`）：站点必须挂在域根——Pages 自定义域正是域根，兼容；`*.pages.dev` 预览域也在根，可正常预览。
-  - **无需 SPA fallback**：`src/shell.js` 的 SPA 换页只拦截 `/`、`/index.html`、`/people.html`、`/insights-memory-hierarchy.html` 四个真实存在的文件，其余链接（FLUED、/recruitment）本来就是整页跳转。**不需要** `/* /index.html 200` 式规则。
+  - **无需 SPA fallback**：`src/shell.js` 的 SPA 换页只拦截 `/`、`/index.html`、`/people.html` 三个路径，其余链接（FLUED、/recruitment）本来就是整页跳转。**不需要** `/* /index.html 200` 式规则。
   - **缓存策略需用 `_headers` 复刻**：Pages 默认不给长缓存，已在 `public/_headers` 对齐 nginx 策略（构建后落入 dist 根）。
 - **唯一发现的既有瑕疵**：FLUED 五页里烧死了 CF 邮箱混淆产物（`/cdn-cgi/l/email-protection#...` 链接 + `/cdn-cgi/scripts/5c5dd728/.../email-decode.min.js`）。同 zone 且 Scrape Shield 邮箱混淆开启时继续可用，但脚本 URL 含 CF 内部版本哈希，有腐化风险；建议后续顺手改成普通 `mailto:`（与 index.html 一致）。**不阻塞迁移**。
 
@@ -125,7 +125,7 @@ server {
 ## 5. 切换执行清单（顺序）
 
 1. 存档：apex/www 现有 DNS 记录值（隧道 UUID）、隧道 ingress 配置、VPS 当前 release 名。
-2. 建 Pages 项目（§2），首次部署后在 `<project>.pages.dev` 冒烟：`/`、三个入口页、FLUED 五页、`/flued-demo-sample.json`、`curl -I` 核对 `_headers` 缓存头、`curl -I https://<project>.pages.dev/recruitment` 应 301。
+2. 建 Pages 项目（§2），首次部署后在 `<project>.pages.dev` 冒烟：`/`、两个入口页、旧博客地址的 301 跳转、FLUED 五页、`/flued-demo-sample.json`、`curl -I` 核对 `_headers` 缓存头、`curl -I https://<project>.pages.dev/recruitment` 应 301。
 3. 配 Functions 环境变量/secret（§2）。
 4. VPS 侧建 `cloud-standby.alethicinsight.com`（§4 片段），`curl -s https://cloud-standby.alethicinsight.com/api/health` 验证。
 5. 在 pages.dev 上验证代理主链：`curl -s https://<project>.pages.dev/recruitment/api/health`（应 200 且**无** `X-Alethic-Origin: cloud-standby`）；再用 POST 探针验证写路径不被热备误接（热备对 POST 应 503——主链正常时该探针直接打 lab）。

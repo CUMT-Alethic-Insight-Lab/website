@@ -8,7 +8,6 @@ export default defineConfig({
       input: {
         main: resolve(__dirname, "index.html"),
         people: resolve(__dirname, "people.html"),
-        insightsMemory: resolve(__dirname, "insights-memory-hierarchy.html"),
       },
     },
   },

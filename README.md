@@ -15,7 +15,7 @@ npm run preview   # 预览构建产物，127.0.0.1:4173
 
 ## 页面构成
 
-`vite.config.js` 的多页 input 只有三个入口：`index.html`（主页）、`people.html`（成员）、`insights-memory-hierarchy.html`（技术博客）。FLUED 研究展示五页（flued / flued-architecture / flued-demo / flued-evidence / flued-experiments）放在 `public/` 下原样分发，不参与打包，仍是经典静态页；`public/awards/` 放获奖证书，`public/assets/` 放 FLUED 页预构建的 JS/CSS。
+`vite.config.js` 的多页 input 有两个入口：`index.html`（主页）、`people.html`（成员）。FLUED 研究展示五页（flued / flued-architecture / flued-demo / flued-evidence / flued-experiments）放在 `public/` 下原样分发，不参与打包，仍是经典静态页；`public/awards/` 放获奖证书，`public/assets/` 放 FLUED 页预构建的 JS/CSS。
 
 主页 `index.html` 的 SPA 换页由 `src/shell.js` 承担：截取站内链接、替换 `<main>` 并重建叙事生命周期，同页 hash 交给浏览器。
 

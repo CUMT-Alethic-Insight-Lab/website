@@ -7,7 +7,6 @@ const ROUTES = new Map([
   ["/", "index"],
   ["/index.html", "index"],
   ["/people.html", "people"],
-  ["/insights-memory-hierarchy.html", "insights"],
 ]);
 
 const transitionCanvas = document.createElement("canvas");
