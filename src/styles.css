@@ -4104,7 +4104,6 @@ html[data-lang="en"] [lang-zh] {
 .mega-grid:has(a[data-desc="flued-demo"]:hover) .mega-desc[data-for="flued-demo"] { display: block; }
 .mega-grid:has(a[data-desc="flued-evidence"]:hover) .mega-desc[data-for="flued-evidence"] { display: block; }
 .mega-grid:has(a[data-desc="flued-atlas"]:hover) .mega-desc[data-for="flued-atlas"] { display: block; }
-.mega-grid:has(a[data-desc="doc-insights"]:hover) .mega-desc[data-for="doc-insights"] { display: block; }
 .mega-grid:has(a[data-desc="doc-recruit"]:hover) .mega-desc[data-for="doc-recruit"] { display: block; }
 .mega-grid:has(a[data-desc="doc-charter"]:hover) .mega-desc[data-for="doc-charter"] { display: block; }
 .mega-grid:has(a[data-desc="doc-member"]:hover) .mega-desc[data-for="doc-member"] { display: block; }
